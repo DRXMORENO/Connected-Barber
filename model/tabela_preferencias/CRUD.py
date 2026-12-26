@@ -1,14 +1,9 @@
-from mysql.connector import connect
+from model.database import create_connection
 
 
 def conectar():
-    banco = connect(
-        password='',
-        username='root',
-        database='connected_barber',
-        host='localhost'
-    )
-    return banco, banco.cursor()
+    cursor, banco = create_connection()
+    return banco, cursor
 
 
 def insert(descricao, fk_cliente):
@@ -41,7 +36,7 @@ def update(id, descricao):
 
 def delete(id):
     banco, cursor = conectar()
-    cursor.execute('delete from tabela_preferencias where id = %d' (id, ))
+    cursor.execute('delete from tabela_preferencias where id = %s', (id,))
     banco.commit()
     cursor.close()
     banco.close()

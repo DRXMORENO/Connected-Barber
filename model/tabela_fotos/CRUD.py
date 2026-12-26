@@ -1,14 +1,8 @@
-from mysql.connector import connect
+from model.database import create_connection
 
 
 def insert(id_portfolio, endereco):
-    banco = connect(
-      host="localhost",
-      user="root",
-      password="",
-      database="Connected_Barber"
-    )
-    cursor = banco.cursor()
+    cursor, banco = create_connection()
     cursor.execute("insert into tabela_fotos(id,endereco,fk_portfolio)" +
                    "values (default, '{}', {})".format(endereco, id_portfolio))
     cursor.close()
@@ -18,13 +12,7 @@ def insert(id_portfolio, endereco):
 def update(id_foto, campos, valores):
     if len(campos) != len(valores):
         raise ValueError('dimensões diferentes entre campos e valores.')
-    mydb = connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="Conected_Barber"
-    )
-    mycursor = mydb.cursor()
+    mycursor, mydb = create_connection()
     formatar = ""
     for indice in range(0, len(valores)):
         formatar += "{}={}, ".format(campos[indice], valores[indice])

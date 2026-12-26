@@ -1,24 +1,28 @@
-import Portfolio *
-import Ator *
+from assets.portfolio import Portfolio
+from assets.atores.ator import Ator
 
 class Funcionario(Ator):
-    def __init__(self, Nome, Data_de_nascimento, Senha, Telefone, E-mail, Fotos, Descricao):
-        super().__init__(Nome, Data_de_nascimento, Senha, Telefone, E-mail)
+    def __init__(self, nome, data_de_nascimento, senha, telefone, email,
+                 fotos=None, descricao=None):
+        super().__init__(nome, data_de_nascimento, senha, telefone, email)
+        self.portfolio = None
+        if fotos is not None:
+            self.portfolio = Portfolio(fotos, descricao)
 
-    def Criarportfolio(self, Foto, Descricao):
-        self.Portfolio = Portfolio(Fotos, Descricao)
-    
-    def Adicionarimagem(self, Fotos):
-        self.Portfolio.Adicionar_imagem(Fotos)
+    def Criarportfolio(self, fotos, descricao):
+        self.portfolio = Portfolio(fotos, descricao)
 
-    def Remover_imagem(Fotos):
-        self.portfolio.Remover_imagem(Fotos)
-    
-    def Realizar_agendamento(Cliente, Servicos, Data_horario, Situacao):
+    def Adicionarimagem(self, fotos):
+        self.portfolio.Adicionar_imagem(fotos)
+
+    def Remover_imagem(self, fotos):
+        self.portfolio.Remover_imagem(fotos)
+
+    def Realizar_agendamento(self, cliente, servicos, data_horario, situacao):
         ...
         # em desenvolvimento(falta a conexão com o banco)
 
-    def Cocluir_agendamento(cliente, servicos, Data_horario, Situacao)
+    def Concluir_agendamento(self, cliente, servicos, data_horario, situacao):
         ...
         # em desenvolvimento(falta a conexão com o banco)
 

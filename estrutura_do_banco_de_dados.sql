@@ -1,6 +1,5 @@
 -- Criado o banco de dados. --
--- drop database Connected_Barber; --
-create database Connected_Barber;
+create database if not exists Connected_Barber;
 use Connected_Barber;
 
 

@@ -1,14 +1,8 @@
-import mysql.connector
+from model.database import create_connection
 
 
 def insert(descricao):
-    banco = mysql.connector.connect(
-      host="localhost",
-      user="root",
-      password="",
-      database="Connected_Barber"
-    )
-    cursor = banco.cursor()
+    cursor, banco = create_connection()
     cursor.execute("insert into tabela_portfolios(id ,descricao)" +
                    "values (default, {});".format(descricao))
     cursor.execute('SELECT MAX(id) FROM tabela_portfolios;')
@@ -19,13 +13,7 @@ def insert(descricao):
 
 
 def update(descricao, id_user):
-    mydb = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="Connected_barber"
-    )
-    mycursor = mydb.cursor()
+    mycursor, mydb = create_connection()
     sql = "UPDATE tabela_portfolios SET descricao = %s WHERE id = %d"
     mycursor.execute(sql, (descricao, id_user))
     mydb.commit()
@@ -34,14 +22,8 @@ def update(descricao, id_user):
 
 
 def select(id_portfolio):
-    mydb = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password=" ",
-        database="Connect_Barber"
-    )
+    mycursor, mydb = create_connection()
     # Conectando ao banco da barbearia OK
-    cursor = mydb.cursor()
     results = None
 
     # Executando o SELECT
@@ -61,14 +43,7 @@ def select(id_portfolio):
 def delete(id_portfolio):
 
     # Configurações e conexão com o banco de dados da barbearia OK
-    mydb = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="Connected_Barber"
-    )
-    # Conectando ao banco de dados
-    cursor = mydb.cursor()
+    cursor, mydb = create_connection()
 
     # Executando a função de  DELETE
     query = "DELETE FROM tabela_portfolios WHERE id = %d"

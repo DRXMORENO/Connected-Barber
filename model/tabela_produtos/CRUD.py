@@ -1,15 +1,8 @@
-import mysql.connector
+from model.database import create_connection
 
 
 def conectar():
-    mydb = mysql.connector.connect(
-      host="localhost",
-      user="root",
-      password="",
-      database="Connected_Barber"
-    )
-
-    mycursor = mydb.cursor()
+    mycursor, mydb = create_connection()
     return mydb, mycursor
 # id, fk_barbearia, nome, preco, tempo_estimado, fk_info.
 

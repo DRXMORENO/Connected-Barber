@@ -1,14 +1,9 @@
-from mysql.connector import connect
+from model.database import create_connection
 
 
 def conectar():
-    banco = connect(
-        host='localhost',
-        username='root',
-        password='',
-        database='Connected_Barber'
-    )
-    return banco, banco.cursor()
+    cursor, banco = create_connection()
+    return banco, cursor
 
 
 def insert(fk_cliente, fk_servico, fk_funcionario, data, situacao):

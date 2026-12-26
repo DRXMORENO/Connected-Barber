@@ -1,15 +1,9 @@
-from mysql.connector import connect, connection, cursor
+from model.database import create_connection
 
 
-def conectar() -> tuple[cursor.MySQLCursor, connection.MySQLConnection]:
-    banco = connect(
-        host='localhost',
-        username='root',
-        password='',
-        database='Connected_Barber'
-    )
-    cursor = banco.cursor()
-    return (cursor, banco)
+def conectar():
+    cursor, banco = create_connection()
+    return cursor, banco
 
 
 def select(
@@ -50,14 +44,8 @@ def update(
 
 
 def delete(nome):
-    mydb = connect(
-      host="localhost",
-      user="root",
-      password="",
-      database="Connected_Barber"
-    )
-    mycursor = mydb.cursor()
-    mycursor.execute("delete from tabela_barbearias where nome=%s", nome)
+    mycursor, mydb = create_connection()
+    mycursor.execute("delete from tabela_barbearias where nome=%s", (nome,))
     mycursor.close()
     mydb.close()
 
@@ -68,13 +56,7 @@ def insert(val):
         inteiro - representa o registro do endereço da barbearia.
         inteiro - representa o registro do portfolio da barbearia.
     """
-    mydb = connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="Connected_Barber"
-    )
-    mycursor = mydb.cursor()
+    mycursor, mydb = create_connection()
     sql = str("INSERT INTO tabela_barbearias(nome,fk_endereco,fk_portfolio)" +
               "values (%s, %d, %d)")
     mycursor.execute(sql, val)

@@ -16,3 +16,18 @@ and maybe start our path on the tech world.
 * [Josias Aragão](https://github.com/JosiasAragao/)
 * [Crystian](https://github.com/CrystianSantos/)
 * [rodrigo_silva_ofc81](https://github.com/RdSilva222/)
+
+## Banco de dados
+
+O projeto usa MySQL. Instale o conector e configure o ambiente:
+
+```bash
+python3 -m pip install -r requirements.txt
+cp .env.example .env
+```
+
+Edite o arquivo `.env` com os dados do seu servidor MySQL e crie o banco:
+
+```bash
+mysql -u root -p < estrutura_do_banco_de_dados.sql
+```

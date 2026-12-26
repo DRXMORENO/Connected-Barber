@@ -1,15 +1,9 @@
-import mysql.connector
+from model.database import create_connection
 
 
 def delete(email):
-    mydb = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="Connected_Barber"
-    )
-    mycursor = mydb.cursor()
-    mycursor.execute("delete from tabel_usuarios where email=%s", email)
+    mycursor, mydb = create_connection()
+    mycursor.execute("delete from tabela_usuarios where email=%s", (email,))
     mycursor.close()
     mydb.close()
 
@@ -24,13 +18,7 @@ def insert(val):
         string - cep do usuário.
         string - nível do usuário.
     """
-    mydb = mysql.connector.connect(
-      host="localhost",
-      user="root",
-      password="",
-      database="Connected_Barber"
-    )
-    mycursor = mydb.cursor()
+    mycursor, mydb = create_connection()
     sql = str("INSERT INTO tabela_usuarios(nome,email,senha,data_de_nascimen" +
               "to,telefone,cep,nivel) values (%s, %s,%s,%s,%s,%s,%s)")
     mycursor.execute(sql, val)
@@ -40,16 +28,8 @@ def insert(val):
 
 
 def select(email):
-    mydb = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="Connected_Barber"
-    )
-
-    mycursor = mydb.cursor()
-
-    mycursor.execute("SELECT * FROM tabela_usuarios where email="+email)
+    mycursor, mydb = create_connection()
+    mycursor.execute("SELECT * FROM tabela_usuarios where email=%s", (email,))
     resultados = mycursor.fetchall()
     mycursor.close()
     mydb.close()
@@ -59,13 +39,7 @@ def select(email):
 def update(campos, valores, email):
     if len(valores) != len(campos):
         raise ValueError('dimensões diferentes entre campos e valores.')
-    mydb = mysql.connector.connect(
-        host="root",
-        user="connected_barber",
-        password="",
-        database="tabela_barbearias"
-    )
-    mycursor = mydb.cursor()
+    mycursor, mydb = create_connection()
     formatada = ""
     for indice in range(0, len(campos)):
         formatada += campos[indice] + " = " + valores[indice] + ", "

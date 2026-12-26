@@ -1,4 +1,6 @@
-#Obs: Não esquecer de alterar o Nome do banco de dados na hora do uso  
+from mysql.connector import Error
+
+from model.database import get_connection, get_server_connection
 
 class Admin():
     def __init__(self, nome, email, senha):
@@ -51,21 +53,17 @@ class Admin():
     def Excluir_tudo():
         try:
             # Conectar ao servidor MySQL
-            conexao = mysql.connector.connect(
-                host='localhost',        
-                user='root',      
-                password=''     
-            )
+            conexao = get_server_connection()
 
             if conexao.is_connected():
                 cursor = conexao.cursor()
 
                 # Comando SQL para apagar o banco de dados
-                sql = "DROP DATABASE IF EXISTS senac"
+                sql = "DROP DATABASE IF EXISTS Connected_Barber"
                 
                 # Executar o comando
                 cursor.execute(sql)
-                print("Banco de dados 'senac' apagado com sucesso!")
+                print("Banco de dados 'Connected_Barber' apagado com sucesso!")
 
         except Error as erro:
             print(f"Erro ao apagar o banco de dados: {erro}")
@@ -89,12 +87,7 @@ class Admin():
     def remover_entrada(funcionario, portfolio, produto, servico):
         try:
             # Conectar ao banco de dados MySQL
-            conexao = mysql.connector.connect(
-                host='localhost',        
-                user='root',      
-                password='',    
-                database='senac'         
-            )
+            conexao = get_connection()
 
             if conexao.is_connected():
                 cursor = conexao.cursor()
