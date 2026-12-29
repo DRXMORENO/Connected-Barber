@@ -6,7 +6,7 @@ products and workers.
 # Background
 
 A project , with the guidance of our teachers, [Fábio](https://github.com/antoniofabioqueiroz/) and [Wayne](https://www.instagram.com/waynejr_10/), with the requirements  
-of a barber class on the same institution. This is my first large project in group to learn  
+of a barber class on the same institution. This is my first large project to learn  
 and maybe start our path on the tech world.
 
 ## Credits
